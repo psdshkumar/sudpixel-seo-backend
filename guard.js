@@ -22,6 +22,8 @@ const PUBLIC_ROUTES = new Set([
     "GET /api/domain-overview/status",
     "POST /api/domain-overview",
     "POST /api/keyword-metrics",
+    "POST /api/page-speed",
+    "POST /api/keyword-research",
     "POST /api/leads",
     "GET /api/leads/export", // protected by ADMIN_KEY
     "GET /api/leads/delete"  // protected by ADMIN_KEY
@@ -121,6 +123,8 @@ function register(app) {
     app.use("/api/free-signals", limiter("free", num("FREE_SIGNALS_PER_HOUR", 24), hour, "Too many checks from your network."));
     app.use("/api/domain-overview", limiter("domain", num("KEYWORD_LOOKUPS_PER_HOUR", 12), hour, "Too many keyword lookups from your network."));
     app.use("/api/keyword-metrics", limiter("kw", num("KEYWORD_LOOKUPS_PER_HOUR", 12), hour, "Too many keyword lookups from your network."));
+    app.use("/api/page-speed", limiter("pagespeed", num("PAGESPEED_PER_HOUR", 20), hour, "Too many speed tests from your network."));
+    app.use("/api/keyword-research", limiter("kwresearch", num("KEYWORD_LOOKUPS_PER_HOUR", 12), hour, "Too many keyword lookups from your network."));
     console.log(`Public mode: API limited to the public page. Allowed sites: ${[...origins].join(", ")}`);
 }
 
